@@ -183,6 +183,47 @@
         1
       ],
       "expected": true
+    },
+    {
+      "label": "repeat past the tenth card",
+      "input": [
+        [
+          1,
+          2,
+          4,
+          7,
+          5,
+          6,
+          8,
+          9,
+          10,
+          7,
+          11,
+          7
+        ],
+        2
+      ],
+      "expected": true
+    },
+    {
+      "label": "distant repeat past the tenth card",
+      "input": [
+        [
+          1,
+          2,
+          7,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          7
+        ],
+        1
+      ],
+      "expected": false
     }
   ],
   "paramNames": [

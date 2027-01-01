@@ -286,6 +286,11 @@ fn browser_judges_cover_tricky_cases() {
         ("contains-duplicate-ii", "repeat four positions apart"),
         ("contains-duplicate-ii", "one card"),
         ("contains-duplicate-ii", "only the middle copies are close"),
+        ("contains-duplicate-ii", "repeat past the tenth card"),
+        (
+            "contains-duplicate-ii",
+            "distant repeat past the tenth card",
+        ),
         ("longest-consecutive-sequence", "duplicates in long run"),
         ("summary-ranges", "negative to positive range"),
         ("insert-interval", "touching endpoints merge"),

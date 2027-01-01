@@ -109,6 +109,26 @@ test("nearby duplicates require the full signed value", () => {
   }
 });
 
+const pastTen = "repeat past the tenth card";
+
+test("two-digit indices need numeric ordering within each value", () => {
+  function sortedPairs(nums, k, gap, compare) {
+    const pairs = nums.map((value, i) => [value, i]).sort(compare);
+    return pairs.some(
+      ([value, i], j) =>
+        j > 0 && value === pairs[j - 1][0] && gap(i - pairs[j - 1][1]) <= k,
+    );
+  }
+  const signed = (d) => d;
+  const stringAbs = (nums, k) => sortedPairs(nums, k, Math.abs);
+  const stringSigned = (nums, k) => sortedPairs(nums, k, signed);
+  const numeric = (nums, k) =>
+    sortedPairs(nums, k, signed, ([a, i], [b, j]) => a - b || i - j);
+  checkShortcut(stringAbs, [pastTen]);
+  checkShortcut(stringSigned, ["distant repeat past the tenth card"]);
+  assertSolves(problem, numeric, (label) => `numeric failed "${label}"`);
+});
+
 const middle = "only the middle copies are close";
 
 test("a nearby pair can exclude both the first and last copies", () => {
@@ -131,8 +151,8 @@ test("a later repeat can be closer than the first", () => {
       const first = nums.indexOf(v);
       return first < i && i - first <= k;
     });
-  checkShortcut(stopEarly, ["adjacent duplicate", middle]);
-  checkShortcut(firstOnly, ["adjacent duplicate", middle]);
+  checkShortcut(stopEarly, ["adjacent duplicate", middle, pastTen]);
+  checkShortcut(firstOnly, ["adjacent duplicate", middle, pastTen]);
 });
 
 test("a distant repeat cannot undo an earlier match", () => {
